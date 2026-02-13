@@ -1,0 +1,24 @@
+<?php
+if (!defined('sugarEntry') || !sugarEntry) {
+    die('Not A Valid Entry Point');
+}
+
+global $mod_strings;
+$module_menu = array();
+
+if (ACLController::checkAccess('ZTR_Zones', 'edit', true)) {
+    $module_menu[] = array(
+        'index.php?module=ZTR_Zones&action=EditView&return_module=ZTR_Zones&return_action=DetailView',
+        $mod_strings['LNK_NEW_RECORD'],
+        'Create',
+    );
+}
+
+if (ACLController::checkAccess('ZTR_Zones', 'list', true)) {
+    $module_menu[] = array(
+        'index.php?module=ZTR_Zones&action=index&return_module=ZTR_Zones&return_action=DetailView',
+        $mod_strings['LNK_LIST'],
+        'List',
+    );
+}
+

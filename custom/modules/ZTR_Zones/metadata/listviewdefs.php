@@ -18,6 +18,24 @@ $listViewDefs['ZTR_Zones'] = array(
         'width' => '12%',
         'default' => true,
     ),
+    'MARKET_NAME' => array(
+        'type' => 'varchar',
+        'label' => 'LBL_MARKET_NAME',
+        'width' => '10%',
+        'default' => true,
+    ),
+    'AREA_NAME' => array(
+        'type' => 'varchar',
+        'label' => 'LBL_AREA_NAME',
+        'width' => '10%',
+        'default' => true,
+    ),
+    'COUNTRY_CODE' => array(
+        'type' => 'varchar',
+        'label' => 'LBL_COUNTRY_CODE',
+        'width' => '8%',
+        'default' => true,
+    ),
     'PARENT_ZONE_NAME' => array(
         'type' => 'relate',
         'label' => 'LBL_PARENT_ZONE',
@@ -43,6 +61,18 @@ $listViewDefs['ZTR_Zones'] = array(
         'width' => '8%',
         'default' => true,
     ),
+    'VALID_FROM' => array(
+        'type' => 'date',
+        'label' => 'LBL_VALID_FROM',
+        'width' => '8%',
+        'default' => false,
+    ),
+    'VALID_TO' => array(
+        'type' => 'date',
+        'label' => 'LBL_VALID_TO',
+        'width' => '8%',
+        'default' => false,
+    ),
     'ASSIGNED_USER_NAME' => array(
         'width' => '10%',
         'label' => 'LBL_LIST_ASSIGNED_USER',
@@ -57,4 +87,3 @@ $listViewDefs['ZTR_Zones'] = array(
         'default' => false,
     ),
 );
-

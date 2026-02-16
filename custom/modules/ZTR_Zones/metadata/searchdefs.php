@@ -6,6 +6,9 @@ $searchdefs[$module_name] = array(
             'name',
             'code',
             'zone_type',
+            'market_name',
+            'area_name',
+            'country_code',
             array(
                 'name' => 'current_user_only',
                 'label' => 'LBL_CURRENT_USER_FILTER',
@@ -16,11 +19,17 @@ $searchdefs[$module_name] = array(
             'name',
             'code',
             'zone_type',
+            'market_name',
+            'area_name',
+            'country_code',
             'region_code',
             'parent_zone_name',
             'timezone',
             'locale',
             'active',
+            'valid_from',
+            'valid_to',
+            'security_group_name',
             'assigned_user_name',
         ),
     ),
@@ -29,4 +38,3 @@ $searchdefs[$module_name] = array(
         'widths' => array('label' => '10', 'field' => '30'),
     ),
 );
-

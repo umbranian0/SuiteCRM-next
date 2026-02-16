@@ -54,7 +54,7 @@ $dictionary['ZTR_ZoneMember'] = array(
             'type' => 'enum',
             'options' => 'ztr_zone_member_role_dom',
             'len' => 100,
-            'default' => 'technician',
+            'default' => 'viewer',
         ),
         'work_start_time' => array(
             'required' => false,
@@ -75,14 +75,16 @@ $dictionary['ZTR_ZoneMember'] = array(
         'start_date' => array(
             'required' => false,
             'name' => 'start_date',
-            'vname' => 'LBL_START_DATE',
+            'vname' => 'LBL_VALID_FROM',
             'type' => 'date',
+            'comment' => 'Membership validity start date',
         ),
         'end_date' => array(
             'required' => false,
             'name' => 'end_date',
-            'vname' => 'LBL_END_DATE',
+            'vname' => 'LBL_VALID_TO',
             'type' => 'date',
+            'comment' => 'Membership validity end date',
         ),
         'is_primary' => array(
             'required' => false,
@@ -109,6 +111,11 @@ $dictionary['ZTR_ZoneMember'] = array(
             'name' => 'idx_ztr_zone_members_active',
             'type' => 'index',
             'fields' => array('active'),
+        ),
+        array(
+            'name' => 'idx_ztr_zone_members_validity',
+            'type' => 'index',
+            'fields' => array('start_date', 'end_date'),
         ),
     ),
 );

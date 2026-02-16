@@ -17,6 +17,24 @@ $listViewDefs['ZTR_ZoneOverview'] = array(
         'width' => '10%',
         'default' => true,
     ),
+    'MARKET_NAME' => array(
+        'type' => 'varchar',
+        'label' => 'LBL_MARKET_NAME',
+        'width' => '10%',
+        'default' => true,
+    ),
+    'AREA_NAME' => array(
+        'type' => 'varchar',
+        'label' => 'LBL_AREA_NAME',
+        'width' => '10%',
+        'default' => true,
+    ),
+    'COUNTRY_CODE' => array(
+        'type' => 'varchar',
+        'label' => 'LBL_COUNTRY_CODE',
+        'width' => '8%',
+        'default' => true,
+    ),
     'REGION_CODE' => array(
         'type' => 'varchar',
         'label' => 'LBL_REGION_CODE',
@@ -36,4 +54,3 @@ $listViewDefs['ZTR_ZoneOverview'] = array(
         'default' => true,
     ),
 );
-

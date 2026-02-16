@@ -19,11 +19,14 @@ $viewdefs[$module_name]['EditView'] = array(
         'default' => array(
             array('name', 'code'),
             array('zone_type', 'active'),
-            array('parent_zone_name', 'region_code'),
+            array('market_name', 'area_name'),
+            array('country_code', 'region_code'),
+            array('parent_zone_name', ''),
             array('timezone', 'locale'),
+            array('valid_from', 'valid_to'),
             array('max_resources', 'assigned_user_name'),
+            array('security_group_name'),
             array('description'),
         ),
     ),
 );
-

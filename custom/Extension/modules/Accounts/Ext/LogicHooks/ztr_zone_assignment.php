@@ -9,9 +9,8 @@ $hook_array['before_save'][] = array(
 
 $hook_array['after_save'][] = array(
     96,
-    'Propagate zone assignment to opportunities',
+    'Apply zone-based visibility and propagation',
     'custom/modules/ZTR_AssignmentRules/Hooks/TargetModuleHooks.php',
     'ZTR_TargetModuleHooks',
-    'afterSaveAccounts',
+    'afterSave',
 );
-

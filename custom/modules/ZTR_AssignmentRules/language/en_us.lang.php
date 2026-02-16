@@ -13,6 +13,15 @@ $mod_strings = array(
     'LBL_TARGET_MODULE' => 'Target Module',
     'LBL_ZONE_ID' => 'Zone ID',
     'LBL_ZONE' => 'Zone',
+    'LBL_COUNTRY_CODE' => 'Country',
+    'LBL_POSTAL_RULE_TYPE' => 'Postal Rule Type',
+    'LBL_POSTAL_CODE_EXACT' => 'Postal Code (Exact)',
+    'LBL_POSTAL_CODE_FROM' => 'Postal Code From',
+    'LBL_POSTAL_CODE_TO' => 'Postal Code To',
+    'LBL_POSTAL_CODE_PREFIX' => 'Postal Prefix',
+    'LBL_POSTAL_CODE_PATTERN' => 'Postal Pattern',
+    'LBL_VALID_FROM' => 'Valid From',
+    'LBL_VALID_TO' => 'Valid To',
     'LBL_FIELD_NAME' => 'Field Name',
     'LBL_OPERATOR' => 'Operator',
     'LBL_MATCH_VALUE' => 'Match Value',
@@ -21,5 +30,6 @@ $mod_strings = array(
     'LBL_STOP_PROCESSING' => 'Stop Processing On Match',
     'LBL_ASSIGN_OWNER_FROM_ZONE' => 'Assign Record Owner From Zone',
     'LBL_APPLY_TO_RELATED_OPPORTUNITIES' => 'Propagate to Related Opportunities',
+    'LBL_CONFLICT_DETECTED' => 'Conflict Detected',
+    'LBL_CONFLICT_MESSAGE' => 'Conflict Message',
 );
-

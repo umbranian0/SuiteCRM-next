@@ -22,3 +22,10 @@ if (ACLController::checkAccess('ZTR_AssignmentRules', 'list', true)) {
     );
 }
 
+if (ACLController::checkAccess('ZTR_ZoneOverview', 'list', true)) {
+    $module_menu[] = array(
+        'index.php?module=ZTR_ZoneOverview&action=dashboard',
+        'Territory Dashboard',
+        'List',
+    );
+}

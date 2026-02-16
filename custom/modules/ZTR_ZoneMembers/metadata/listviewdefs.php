@@ -23,7 +23,7 @@ $listViewDefs['ZTR_ZoneMembers'] = array(
     'ROLE_IN_ZONE' => array(
         'type' => 'enum',
         'label' => 'LBL_ROLE_IN_ZONE',
-        'width' => '10%',
+        'width' => '12%',
         'default' => true,
     ),
     'WORK_START_TIME' => array(
@@ -44,5 +44,16 @@ $listViewDefs['ZTR_ZoneMembers'] = array(
         'width' => '8%',
         'default' => true,
     ),
+    'START_DATE' => array(
+        'type' => 'date',
+        'label' => 'LBL_VALID_FROM',
+        'width' => '8%',
+        'default' => false,
+    ),
+    'END_DATE' => array(
+        'type' => 'date',
+        'label' => 'LBL_VALID_TO',
+        'width' => '8%',
+        'default' => false,
+    ),
 );
-

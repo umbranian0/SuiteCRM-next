@@ -19,12 +19,18 @@ $viewdefs[$module_name]['EditView'] = array(
         'default' => array(
             array('name', 'is_active'),
             array('target_module', 'zone_name'),
-            array('field_name', 'operator'),
+            array('country_code', 'postal_rule_type'),
+            array('postal_code_exact', 'postal_code_prefix'),
+            array('postal_code_from', 'postal_code_to'),
+            array('postal_code_pattern', ''),
+            array('valid_from', 'valid_to'),
             array('priority', 'stop_processing'),
             array('assign_owner_from_zone', 'apply_to_related_opportunities'),
+            array('field_name', 'operator'),
             array('match_value'),
+            array('conflict_detected'),
+            array('conflict_message'),
             array('description'),
         ),
     ),
 );
-

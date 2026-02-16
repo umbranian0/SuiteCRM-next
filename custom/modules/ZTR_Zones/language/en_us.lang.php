@@ -12,6 +12,9 @@ $mod_strings = array(
 
     'LBL_CODE' => 'Zone Code',
     'LBL_ZONE_TYPE' => 'Zone Type',
+    'LBL_MARKET_NAME' => 'Market',
+    'LBL_AREA_NAME' => 'Area',
+    'LBL_COUNTRY_CODE' => 'Country',
     'LBL_PARENT_ZONE_ID' => 'Parent Zone ID',
     'LBL_PARENT_ZONE' => 'Parent Zone',
     'LBL_REGION_CODE' => 'Region Code',
@@ -19,5 +22,8 @@ $mod_strings = array(
     'LBL_LOCALE' => 'Locale',
     'LBL_MAX_RESOURCES' => 'Max Resources',
     'LBL_ACTIVE' => 'Active',
+    'LBL_VALID_FROM' => 'Valid From',
+    'LBL_VALID_TO' => 'Valid To',
+    'LBL_SECURITY_GROUP_ID' => 'Security Group ID',
+    'LBL_SECURITY_GROUP' => 'Security Group',
 );
-

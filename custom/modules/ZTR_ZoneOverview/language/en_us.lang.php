@@ -8,9 +8,14 @@ $mod_strings = array(
     'LBL_NEW_FORM_TITLE' => 'Zone Attribution Overview',
     'LBL_HOMEPAGE_TITLE' => 'Zone Attribution Overview',
     'LNK_LIST' => 'View Zone Attribution Overview',
+    'LNK_DASHBOARD' => 'Territory Dashboard',
+    'LNK_BULK_REASSIGN' => 'Bulk Reassignment',
 
     'LBL_CODE' => 'Zone Code',
     'LBL_ZONE_TYPE' => 'Zone Type',
+    'LBL_MARKET_NAME' => 'Market',
+    'LBL_AREA_NAME' => 'Area',
+    'LBL_COUNTRY_CODE' => 'Country',
     'LBL_PARENT_ZONE_ID' => 'Parent Zone ID',
     'LBL_PARENT_ZONE' => 'Parent Zone',
     'LBL_REGION_CODE' => 'Region Code',
@@ -34,4 +39,3 @@ $mod_strings = array(
     'LBL_NO_MEMBERS' => 'No zone members for this zone.',
     'LBL_NO_RECORDS' => 'No attributed records found.',
 );
-

@@ -19,9 +19,74 @@ $dictionary['Lead']['fields']['ztr_zone_name'] = array(
     'save' => true,
 );
 
+$dictionary['Lead']['fields']['ztr_territory_market'] = array(
+    'name' => 'ztr_territory_market',
+    'vname' => 'LBL_ZTR_TERRITORY_MARKET',
+    'type' => 'varchar',
+    'len' => 100,
+    'comment' => 'Resolved territory market',
+);
+
+$dictionary['Lead']['fields']['ztr_territory_area'] = array(
+    'name' => 'ztr_territory_area',
+    'vname' => 'LBL_ZTR_TERRITORY_AREA',
+    'type' => 'varchar',
+    'len' => 100,
+    'comment' => 'Resolved territory area',
+);
+
+$dictionary['Lead']['fields']['ztr_assignment_method'] = array(
+    'name' => 'ztr_assignment_method',
+    'vname' => 'LBL_ZTR_ASSIGNMENT_METHOD',
+    'type' => 'enum',
+    'options' => 'ztr_assignment_method_dom',
+    'len' => 50,
+    'default' => 'AUTO_RULE',
+);
+
+$dictionary['Lead']['fields']['ztr_assignment_status'] = array(
+    'name' => 'ztr_assignment_status',
+    'vname' => 'LBL_ZTR_ASSIGNMENT_STATUS',
+    'type' => 'enum',
+    'options' => 'ztr_assignment_status_dom',
+    'len' => 50,
+    'default' => 'NO_MATCH',
+);
+
+$dictionary['Lead']['fields']['ztr_assignment_timestamp'] = array(
+    'name' => 'ztr_assignment_timestamp',
+    'vname' => 'LBL_ZTR_ASSIGNMENT_TIMESTAMP',
+    'type' => 'datetime',
+);
+
+$dictionary['Lead']['fields']['ztr_assignment_source'] = array(
+    'name' => 'ztr_assignment_source',
+    'vname' => 'LBL_ZTR_ASSIGNMENT_SOURCE',
+    'type' => 'varchar',
+    'len' => 120,
+);
+
+$dictionary['Lead']['fields']['ztr_assignment_message'] = array(
+    'name' => 'ztr_assignment_message',
+    'vname' => 'LBL_ZTR_ASSIGNMENT_MESSAGE',
+    'type' => 'varchar',
+    'len' => 255,
+);
+
+$dictionary['Lead']['fields']['ztr_manual_override_until'] = array(
+    'name' => 'ztr_manual_override_until',
+    'vname' => 'LBL_ZTR_MANUAL_OVERRIDE_UNTIL',
+    'type' => 'date',
+);
+
 $dictionary['Lead']['indices'][] = array(
     'name' => 'idx_leads_ztr_zone_id',
     'type' => 'index',
     'fields' => array('ztr_zone_id'),
 );
 
+$dictionary['Lead']['indices'][] = array(
+    'name' => 'idx_leads_ztr_assignment_status',
+    'type' => 'index',
+    'fields' => array('ztr_assignment_status'),
+);

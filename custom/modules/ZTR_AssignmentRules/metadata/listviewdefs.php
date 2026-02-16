@@ -16,19 +16,25 @@ $listViewDefs['ZTR_AssignmentRules'] = array(
         'type' => 'relate',
         'label' => 'LBL_ZONE',
         'id' => 'ZONE_ID',
-        'width' => '15%',
-        'default' => true,
-    ),
-    'FIELD_NAME' => array(
-        'type' => 'varchar',
-        'label' => 'LBL_FIELD_NAME',
         'width' => '12%',
         'default' => true,
     ),
-    'OPERATOR' => array(
+    'COUNTRY_CODE' => array(
+        'type' => 'varchar',
+        'label' => 'LBL_COUNTRY_CODE',
+        'width' => '8%',
+        'default' => true,
+    ),
+    'POSTAL_RULE_TYPE' => array(
         'type' => 'enum',
-        'label' => 'LBL_OPERATOR',
+        'label' => 'LBL_POSTAL_RULE_TYPE',
         'width' => '10%',
+        'default' => true,
+    ),
+    'POSTAL_CODE_PREFIX' => array(
+        'type' => 'varchar',
+        'label' => 'LBL_POSTAL_CODE_PREFIX',
+        'width' => '8%',
         'default' => true,
     ),
     'PRIORITY' => array(
@@ -46,7 +52,13 @@ $listViewDefs['ZTR_AssignmentRules'] = array(
     'STOP_PROCESSING' => array(
         'type' => 'bool',
         'label' => 'LBL_STOP_PROCESSING',
-        'width' => '8%',
+        'width' => '6%',
+        'default' => false,
+    ),
+    'CONFLICT_DETECTED' => array(
+        'type' => 'bool',
+        'label' => 'LBL_CONFLICT_DETECTED',
+        'width' => '6%',
         'default' => false,
     ),
     'DATE_MODIFIED' => array(
@@ -56,4 +68,3 @@ $listViewDefs['ZTR_AssignmentRules'] = array(
         'default' => false,
     ),
 );
-

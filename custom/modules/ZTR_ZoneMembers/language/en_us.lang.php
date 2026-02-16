@@ -17,9 +17,10 @@ $mod_strings = array(
     'LBL_ROLE_IN_ZONE' => 'Role In Zone',
     'LBL_WORK_START_TIME' => 'Work Start Time',
     'LBL_WORK_END_TIME' => 'Work End Time',
-    'LBL_START_DATE' => 'Start Date',
-    'LBL_END_DATE' => 'End Date',
+    'LBL_START_DATE' => 'Valid From',
+    'LBL_END_DATE' => 'Valid To',
+    'LBL_VALID_FROM' => 'Valid From',
+    'LBL_VALID_TO' => 'Valid To',
     'LBL_IS_PRIMARY' => 'Primary Member',
     'LBL_ACTIVE' => 'Active',
 );
-

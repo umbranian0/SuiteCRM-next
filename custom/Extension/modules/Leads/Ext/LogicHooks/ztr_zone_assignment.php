@@ -7,3 +7,10 @@ $hook_array['before_save'][] = array(
     'beforeSave',
 );
 
+$hook_array['after_save'][] = array(
+    96,
+    'Apply zone-based visibility',
+    'custom/modules/ZTR_AssignmentRules/Hooks/TargetModuleHooks.php',
+    'ZTR_TargetModuleHooks',
+    'afterSave',
+);

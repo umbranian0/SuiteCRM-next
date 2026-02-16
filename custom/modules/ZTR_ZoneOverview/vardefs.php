@@ -22,6 +22,24 @@ $dictionary['ZTR_ZoneOverview'] = array(
             'options' => 'ztr_zone_type_dom',
             'len' => 100,
         ),
+        'market_name' => array(
+            'name' => 'market_name',
+            'vname' => 'LBL_MARKET_NAME',
+            'type' => 'varchar',
+            'len' => 100,
+        ),
+        'area_name' => array(
+            'name' => 'area_name',
+            'vname' => 'LBL_AREA_NAME',
+            'type' => 'varchar',
+            'len' => 100,
+        ),
+        'country_code' => array(
+            'name' => 'country_code',
+            'vname' => 'LBL_COUNTRY_CODE',
+            'type' => 'varchar',
+            'len' => 10,
+        ),
         'parent_zone_id' => array(
             'name' => 'parent_zone_id',
             'vname' => 'LBL_PARENT_ZONE_ID',
@@ -100,4 +118,3 @@ if (!class_exists('VardefManager')) {
     require_once 'include/SugarObjects/VardefManager.php';
 }
 VardefManager::createVardef('ZTR_ZoneOverview', 'ZTR_ZoneOverview', array('basic', 'assignable'));
-

@@ -107,11 +107,16 @@ class ZTR_ZoneOverviewViewList extends ViewList
 
     protected function renderActions()
     {
+        global $current_user;
+
         echo '<div class="ztr-overview-actions">';
         echo '<a class="btn btn-primary btn-sm" href="index.php?module=ZTR_ZoneOverview&action=dashboard">Dashboard</a>';
         echo '<a class="btn btn-default btn-sm" href="index.php?module=ZTR_Zones&action=index">Zones</a>';
         echo '<a class="btn btn-default btn-sm" href="index.php?module=ZTR_AssignmentRules&action=index">Rules</a>';
         echo '<a class="btn btn-default btn-sm" href="index.php?module=ZTR_ZoneMembers&action=index">Members</a>';
+        if (is_admin($current_user)) {
+            echo '<a class="btn btn-default btn-sm" href="index.php?module=ZTR_ZoneOverview&action=bulkreassign">Bulk Reassignment</a>';
+        }
         echo '</div>';
     }
 
@@ -266,13 +271,16 @@ class ZTR_ZoneOverviewViewList extends ViewList
             echo '<div class="ztr-muted">No assignment rules found.</div>';
         } else {
             echo '<table class="table table-condensed">';
-            echo '<thead><tr><th>Name</th><th>Zone</th><th>Target</th><th>Priority</th><th>Active</th><th>Modified</th></tr></thead><tbody>';
+            echo '<thead><tr><th>Name</th><th>Zone</th><th>Target</th><th>Country</th><th>Postal Mode</th><th>Priority</th><th>Active</th><th>Modified</th></tr></thead><tbody>';
             foreach ($latestRules as $row) {
                 $target = $this->getDropdownLabel('ztr_rule_target_module_dom', (string)$row['target_module']);
+                $postalMode = $this->getDropdownLabel('ztr_postal_rule_type_dom', (string)$row['postal_rule_type']);
                 echo '<tr>';
                 echo '<td><a href="index.php?module=ZTR_AssignmentRules&action=DetailView&record=' . $this->h($row['id']) . '">' . $this->h($row['name']) . '</a></td>';
                 echo '<td>' . $this->h($row['zone_name']) . '</td>';
                 echo '<td>' . $this->h($target) . '</td>';
+                echo '<td>' . $this->h($row['country_code']) . '</td>';
+                echo '<td>' . $this->h($postalMode) . '</td>';
                 echo '<td>' . (int)$row['priority'] . '</td>';
                 echo '<td>' . (!empty($row['is_active']) ? 'Yes' : 'No') . '</td>';
                 echo '<td>' . $this->h($row['date_modified']) . '</td>';
@@ -326,7 +334,10 @@ class ZTR_ZoneOverviewViewList extends ViewList
         echo '<thead><tr>';
         echo '<th>Zone</th>';
         echo '<th>Code</th>';
+        echo '<th>Market</th>';
+        echo '<th>Area</th>';
         echo '<th>Type</th>';
+        echo '<th>Country</th>';
         echo '<th>Region</th>';
         echo '<th>Time Zone</th>';
         echo '<th>Rules</th>';
@@ -349,7 +360,10 @@ class ZTR_ZoneOverviewViewList extends ViewList
             echo '<tr>';
             echo '<td><a href="index.php?module=ZTR_Zones&action=DetailView&record=' . $this->h($zoneId) . '">' . $this->h($zone['name']) . '</a></td>';
             echo '<td class="ztr-mono">' . $this->h($zone['code']) . '</td>';
+            echo '<td>' . $this->h($zone['market_name']) . '</td>';
+            echo '<td>' . $this->h($zone['area_name']) . '</td>';
             echo '<td>' . $this->h($type) . '</td>';
+            echo '<td>' . $this->h($zone['country_code']) . '</td>';
             echo '<td>' . $this->h($zone['region_code']) . '</td>';
             echo '<td>' . $this->h($zone['timezone']) . '</td>';
             echo '<td>' . (int)$zone['rules_count'] . '</td>';
@@ -362,7 +376,7 @@ class ZTR_ZoneOverviewViewList extends ViewList
             echo '</tr>';
 
             echo '<tr id="ztr-zone-details-' . $this->h($zoneId) . '" class="ztr-zone-details-row" style="display:none;">';
-            echo '<td colspan="12">';
+            echo '<td colspan="15">';
             $this->renderZonePanels($zoneId);
             echo '</td>';
             echo '</tr>';
@@ -390,7 +404,7 @@ class ZTR_ZoneOverviewViewList extends ViewList
             echo '<table class="table table-condensed">';
             echo '<thead><tr><th>Name</th><th>Target</th><th>Condition</th><th>Priority</th><th>Active</th></tr></thead><tbody>';
             foreach ($rules as $rule) {
-                $condition = trim($rule['field_name'] . ' ' . $rule['operator'] . ' ' . $rule['match_value']);
+                $condition = $this->buildRuleCondition($rule);
                 echo '<tr>';
                 echo '<td><a href="index.php?module=ZTR_AssignmentRules&action=DetailView&record=' . $this->h($rule['id']) . '">' . $this->h($rule['name']) . '</a></td>';
                 echo '<td>' . $this->h($rule['target_module']) . '</td>';
@@ -489,11 +503,14 @@ class ZTR_ZoneOverviewViewList extends ViewList
             ? '(SELECT COUNT(1) FROM opportunities o WHERE o.deleted = 0 AND o.ztr_zone_id = z.id)'
             : '0';
 
-        $sql = "SELECT
+                $sql = "SELECT
                     z.id,
                     z.name,
                     z.code,
                     z.zone_type,
+                    z.market_name,
+                    z.area_name,
+                    z.country_code,
                     z.region_code,
                     z.timezone,
                     z.active,
@@ -525,6 +542,13 @@ class ZTR_ZoneOverviewViewList extends ViewList
                     id,
                     name,
                     target_module,
+                    country_code,
+                    postal_rule_type,
+                    postal_code_exact,
+                    postal_code_from,
+                    postal_code_to,
+                    postal_code_prefix,
+                    postal_code_pattern,
                     field_name,
                     operator,
                     match_value,
@@ -536,6 +560,42 @@ class ZTR_ZoneOverviewViewList extends ViewList
                 ORDER BY is_active DESC, priority ASC, date_modified DESC";
 
         return $this->queryRows($sql);
+    }
+
+    /**
+     * @param array<string, mixed> $rule
+     * @return string
+     */
+    protected function buildRuleCondition(array $rule)
+    {
+        $country = isset($rule['country_code']) ? trim((string)$rule['country_code']) : '';
+        $postalType = isset($rule['postal_rule_type']) ? strtolower(trim((string)$rule['postal_rule_type'])) : '';
+
+        if ($country !== '' || $postalType !== '') {
+            $parts = array();
+            if ($country !== '') {
+                $parts[] = 'country=' . $country;
+            }
+
+            if ($postalType === 'exact' && !empty($rule['postal_code_exact'])) {
+                $parts[] = 'postal=' . $rule['postal_code_exact'];
+            } elseif ($postalType === 'range' && !empty($rule['postal_code_from']) && !empty($rule['postal_code_to'])) {
+                $parts[] = 'postal=' . $rule['postal_code_from'] . '-' . $rule['postal_code_to'];
+            } elseif ($postalType === 'prefix' && !empty($rule['postal_code_prefix'])) {
+                $parts[] = 'postal^=' . $rule['postal_code_prefix'];
+            } elseif ($postalType === 'pattern' && !empty($rule['postal_code_pattern'])) {
+                $parts[] = 'postal~' . $rule['postal_code_pattern'];
+            } elseif ($postalType === 'any' || $postalType === '') {
+                $parts[] = 'postal=*';
+            }
+
+            return implode('; ', $parts);
+        }
+
+        $field = isset($rule['field_name']) ? trim((string)$rule['field_name']) : '';
+        $operator = isset($rule['operator']) ? trim((string)$rule['operator']) : '';
+        $match = isset($rule['match_value']) ? trim((string)$rule['match_value']) : '';
+        return trim($field . ' ' . $operator . ' ' . $match);
     }
 
     /**
@@ -854,6 +914,8 @@ class ZTR_ZoneOverviewViewList extends ViewList
                     r.id,
                     r.name,
                     r.target_module,
+                    r.country_code,
+                    r.postal_rule_type,
                     r.priority,
                     r.is_active,
                     r.date_modified,

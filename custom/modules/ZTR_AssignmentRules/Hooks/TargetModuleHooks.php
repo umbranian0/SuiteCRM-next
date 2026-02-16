@@ -32,5 +32,17 @@ class ZTR_TargetModuleHooks
     {
         ZTR_RuleEngine::getInstance()->handleAccountAfterSave($bean);
     }
-}
 
+    /**
+     * after_save hook for Leads, Accounts, Opportunities.
+     *
+     * @param SugarBean $bean
+     * @param string $event
+     * @param array $arguments
+     * @return void
+     */
+    public function afterSave($bean, $event, $arguments)
+    {
+        ZTR_RuleEngine::getInstance()->handleAfterSave($bean);
+    }
+}
